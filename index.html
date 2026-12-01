@@ -267,7 +267,7 @@
     <!-- CONTENEDOR PRINCIPAL                                      -->
     <!-- ========================================================= -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-      <!-- CARTEL DE BIENVENIDA AMIGABLE (ARRANQUE DESDE CERO) -->
+      <!-- CARTEL DE BIENVENIDA AMIGABLE -->
       <div
         class="bg-gradient-to-r from-emerald-900 to-zinc-900 text-white rounded-3xl p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-emerald-700/40"
       >
@@ -281,14 +281,11 @@
             ¡Bienvenido a tu centro de trabajo, Santiago!
           </h2>
           <p class="text-xs text-emerald-100 max-w-3xl leading-relaxed">
-            Como todavía no hiciste tu primera venta,
-            <strong>todas tus listas arrancan limpias en $0</strong>. Hoy tu
-            foco está en las primeras 3 pestañas:
-            <strong>1) Hacer Presupuestos</strong>,
-            <strong>2) Copiar Mensajes y respuestas en persona</strong>, y
-            <strong>3) Generar Imágenes/Videos con IA</strong>. Tocá el ícono
-            <i class="fa-solid fa-circle-info text-sky-300"></i> en cualquier
-            bloque si querés que te explique para qué sirve.
+            Ahora tu presupuestador incluye
+            <strong>Presupuestos Personalizados por Módulos</strong> (ideal para
+            la Plataforma de Gimnasio o proyectos a medida), con opción de
+            bonificación por lanzamiento, elección de seña (40% o 50%) y abonos
+            mensuales/anuales.
           </p>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
@@ -378,7 +375,8 @@
                   Armar Presupuesto Formal
                 </h2>
                 <p class="text-xs text-stone-500 dark:text-zinc-400">
-                  Con vencimiento a 7 días, requisitos y respaldo legal.
+                  Estándar o Personalizado por módulos con PDF y resguardo
+                  legal.
                 </p>
               </div>
               <button
@@ -395,13 +393,13 @@
                   <label
                     class="block text-[11px] font-extrabold text-stone-600 dark:text-zinc-400 mb-1"
                   >
-                    Nombre del Cliente
+                    Nombre del Cliente / Dueño
                   </label>
                   <input
                     type="text"
                     id="bg-client-name"
                     oninput="renderBudgetPreview()"
-                    placeholder="Ej: Carlos Medina"
+                    placeholder="Ej: Dueño / Coordinación"
                     class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-semibold"
                   />
                 </div>
@@ -409,13 +407,13 @@
                   <label
                     class="block text-[11px] font-extrabold text-stone-600 dark:text-zinc-400 mb-1"
                   >
-                    Nombre del Negocio / Local
+                    Nombre del Negocio / Gimnasio
                   </label>
                   <input
                     type="text"
                     id="bg-business-name"
                     oninput="renderBudgetPreview()"
-                    placeholder="Ej: Sanguchería El Tucumano"
+                    placeholder="Ej: Smart Menu Gym"
                     class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-semibold"
                   />
                 </div>
@@ -458,13 +456,19 @@
                 <label
                   class="block text-[11px] font-extrabold text-stone-600 dark:text-zinc-400 mb-1"
                 >
-                  Servicio y Plan Elegido (Pago Único Inicial)
+                  Tipo de Presupuesto / Servicio
                 </label>
                 <select
                   id="bg-service"
-                  onchange="renderBudgetPreview()"
-                  class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-bold"
+                  onchange="handleServiceChange()"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-orange-400 dark:border-orange-500/60 bg-orange-50/50 dark:bg-zinc-950 text-xs font-black"
                 >
+                  <option
+                    value="custom|Gimnasio / Plataforma A Medida|Plataforma Web & App Interactiva (Presupuesto por Módulos)|0"
+                    selected
+                  >
+                    ✨ Personalizado por Módulos (Gimnasio / App a medida)
+                  </option>
                   <option
                     value="menu_clasico|Gastronomía|Menú Digital Clásico (Pedidos a WhatsApp)|30000"
                   >
@@ -477,7 +481,6 @@
                   </option>
                   <option
                     value="menu_moderno|Gastronomía|Menú Digital Moderno (Fotos, Ofertas, Mesas y Delivery)|50000"
-                    selected
                   >
                     Menú Digital Moderno — $50.000 ARS
                   </option>
@@ -514,6 +517,71 @@
                 </select>
               </div>
 
+              <!-- EDITOR DE MÓDULOS PERSONALIZADOS -->
+              <div
+                id="custom-modules-box"
+                class="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950 border border-orange-300 dark:border-orange-500/40 space-y-2.5"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class="text-[11px] font-black text-orange-600 dark:text-orange-400 uppercase"
+                  >
+                    Módulos del Proyecto:
+                  </span>
+                  <div class="flex gap-1.5">
+                    <button
+                      type="button"
+                      onclick="loadGymPreset()"
+                      class="px-2 py-1 rounded-lg bg-emerald-800 text-white text-[10px] font-extrabold"
+                    >
+                      Preset Gym
+                    </button>
+                    <button
+                      type="button"
+                      onclick="addCustomModule()"
+                      class="px-2 py-1 rounded-lg bg-orange-500 text-white text-[10px] font-extrabold"
+                    >
+                      + Ítem
+                    </button>
+                  </div>
+                </div>
+                <div id="custom-modules-list" class="space-y-2"></div>
+              </div>
+
+              <!-- BONIFICACIÓN Y PORCENTAJE DE SEÑA -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label
+                    class="block text-[11px] font-extrabold text-stone-600 dark:text-zinc-400 mb-1"
+                  >
+                    Bonificación / Descuento ($)
+                  </label>
+                  <input
+                    type="number"
+                    id="bg-discount"
+                    value="50000"
+                    step="5000"
+                    oninput="renderBudgetPreview()"
+                    class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-emerald-400 dark:border-emerald-700 bg-emerald-50/40 dark:bg-zinc-950 text-xs font-black text-emerald-800 dark:text-emerald-400"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-extrabold text-stone-600 dark:text-zinc-400 mb-1"
+                  >
+                    Seña para Iniciar (%)
+                  </label>
+                  <select
+                    id="bg-deposit-pct"
+                    onchange="renderBudgetPreview()"
+                    class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-bold"
+                  >
+                    <option value="50" selected>50% seña + 50% entrega</option>
+                    <option value="40">40% seña + 60% entrega</option>
+                  </select>
+                </div>
+              </div>
+
               <div>
                 <label
                   class="block text-[11px] font-extrabold text-stone-600 dark:text-zinc-400 mb-1"
@@ -526,19 +594,31 @@
                   class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-bold"
                 >
                   <option
+                    value="Abono Mantenimiento Mensual (hasta 4 actualizaciones/mes)|35000"
+                    selected
+                  >
+                    Mantenimiento Plataforma / Gym (4 cambios/mes) — $35.000/mes
+                  </option>
+                  <option
+                    value="Abono Mantenimiento Anual Ahorro (12 meses — ahorrás $170.000)|250000"
+                  >
+                    Mantenimiento Anual Ahorro (en vez de $420.000) —
+                    $250.000/año
+                  </option>
+                  <option
+                    value="Abono Mantenimiento Mensual Estándar (hasta 4 actualizaciones/mes)|20000"
+                  >
+                    Mantenimiento Estándar (hasta 4 cambios/mes) — $20.000/mes
+                  </option>
+                  <option
+                    value="Abono Mantenimiento Anual Estándar (50% OFF — hasta 4 cambios/mes)|120000"
+                  >
+                    Mantenimiento Anual Estándar (50% OFF) — $120.000/año
+                  </option>
+                  <option
                     value="Sin abono fijo (cambios puntuales se cotizan aparte)|0"
                   >
                     Sin abono mensual (cambios sueltos aparte) — $0
-                  </option>
-                  <option
-                    value="Abono Mantenimiento Mensual (hasta 4 actualizaciones/mes)|20000"
-                  >
-                    Mantenimiento Mensual (hasta 4 cambios/mes) — $20.000/mes
-                  </option>
-                  <option
-                    value="Abono Mantenimiento Anual Promo (50% OFF — hasta 4 cambios/mes)|120000"
-                  >
-                    Mantenimiento Anual Promo (50% OFF) — $120.000/año
                   </option>
                 </select>
               </div>
@@ -556,8 +636,14 @@
                 >
                   <option
                     value="Subdominio profesional tunegocio.smartmenu.com.ar (Bonificado)|0"
+                    selected
                   >
                     Subdominio tunegocio.smartmenu.com.ar — Bonificado ($0)
+                  </option>
+                  <option
+                    value="Registro y configuración de dominio propio (.com.ar / .com) por 1 año|15000"
+                  >
+                    Dominio propio (.com.ar / .com) — +$15.000/año
                   </option>
                   <option
                     value="Registro y configuración de dominio propio (.com.ar / .com) por 1 año|18000"
@@ -648,12 +734,12 @@
                   <span
                     class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900"
                   >
-                    Soluciones Web Comerciales
+                    Soluciones Web & Apps Comerciales
                   </span>
                 </div>
                 <p class="text-xs text-stone-600 mt-1">
                   San Miguel de Tucumán, Argentina • WhatsApp: +54 9 381
-                  632-0130
+                  506-4274
                 </p>
                 <p class="text-xs text-stone-600">
                   Web: smartmenu.com.ar • Email: smartmenuprofesional@gmail.com
@@ -690,7 +776,7 @@
               <div>
                 <span class="text-stone-500 font-bold">Contacto / Rubro:</span>
                 <p id="doc-meta" class="font-bold text-stone-700">
-                  Gastronomía
+                  Gimnasio / Plataforma A Medida
                 </p>
               </div>
             </div>
@@ -707,7 +793,7 @@
               >
                 <thead>
                   <tr class="bg-emerald-900 text-white">
-                    <th class="py-2.5 px-3">Concepto</th>
+                    <th class="py-2.5 px-3">Concepto / Módulo</th>
                     <th class="py-2.5 px-3 text-right">Importe</th>
                   </tr>
                 </thead>
@@ -722,24 +808,31 @@
               >
                 <div>
                   <span class="block text-xs font-extrabold text-stone-700"
-                    >Inversión Inicial Total:</span
+                    >Inversión Total Desarrollo (Pago Único):</span
                   >
-                  <span class="text-[11px] text-stone-600">
+                  <span
+                    id="doc-payment-terms"
+                    class="text-[11px] text-stone-600"
+                  >
                     Forma de pago: <strong>50% de seña</strong> para iniciar +
                     <strong>50% contra entrega</strong>.
                   </span>
+                  <span
+                    id="doc-maint-note"
+                    class="block text-[11px] font-bold text-stone-700 mt-0.5"
+                  ></span>
                 </div>
                 <div class="sm:text-right">
                   <span
                     id="doc-total"
                     class="text-2xl font-black text-orange-600"
-                    >$50.000</span
+                    >$200.000</span
                   >
                   <span
                     id="doc-deposit"
                     class="block text-[11px] font-extrabold text-emerald-800"
                   >
-                    Seña (50%): $25.000
+                    Seña para iniciar (50%): $100.000
                   </span>
                 </div>
               </div>
@@ -761,32 +854,9 @@
 
             <!-- Resguardo Legal -->
             <div
+              id="doc-legal-box"
               class="bg-stone-100 border border-stone-300 rounded-2xl p-3.5 text-[10px] text-stone-600 leading-relaxed space-y-1"
-            >
-              <p class="font-extrabold text-stone-800 uppercase">
-                3. Condiciones Comerciales y Resguardo Legal:
-              </p>
-              <p>
-                • <strong>Inicio de plazo:</strong> Las 72 horas hábiles de
-                desarrollo comienzan a contarse únicamente una vez acreditada la
-                seña del 50% y recibida la totalidad del material detallado en
-                el punto 2.
-              </p>
-              <p>
-                • <strong>Alcance del servicio:</strong> SmartMenu provee la
-                herramienta web digital. No intermedia en ventas, cobros,
-                entregas ni atención entre el comercio/profesional y sus
-                clientes finales. El cliente declara poseer derechos de uso
-                sobre los logotipos y fotografías suministrados.
-              </p>
-              <p>
-                • <strong>Mantenimiento y abonos:</strong> En caso de contratar
-                abono mensual o anual, incluye hasta 4 solicitudes de
-                actualización de precios/textos/fotos por mes calendario (no
-                acumulables). La mora superior a 10 días corridos habilita la
-                suspensión temporal del enlace hasta regularizar el saldo.
-              </p>
-            </div>
+            ></div>
           </div>
         </div>
       </section>
@@ -795,7 +865,6 @@
       <!-- PESTAÑA 2: MENSAJES PRO, EN PERSONA Y OBJECIONES          -->
       <!-- ========================================================= -->
       <section id="panel-sales" class="hidden space-y-6">
-        <!-- BLOQUE A: GENERADOR DE MENSAJES POR WHATSAPP / IG -->
         <div
           class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
         >
@@ -831,7 +900,7 @@
               type="text"
               id="msg-place"
               oninput="renderChatTemplates()"
-              placeholder="Nombre del local (ej: Bar El Centro)"
+              placeholder="Nombre del local / gym (ej: Smart Menu Gym)"
               class="min-h-[42px] px-3.5 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-semibold"
             />
             <select
@@ -840,14 +909,14 @@
               class="min-h-[42px] px-3.5 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-bold"
             >
               <option
+                value="https://smartmenu.com.ar/turnos.html|Plataforma Web & App de Gimnasio"
+              >
+                Rubro: Gimnasio / Plataforma Integral
+              </option>
+              <option
                 value="https://smartmenu.com.ar/demo_moderno.html|Menú Digital"
               >
                 Rubro: Gastronomía (Menú Moderno)
-              </option>
-              <option
-                value="https://smartmenu.com.ar/turnos.html|Sistema de Turnos"
-              >
-                Rubro: Gimnasio / Consultorio (Turnos)
               </option>
               <option
                 value="https://smartmenu.com.ar/catalogos.html|Catálogo Comercial"
@@ -868,7 +937,7 @@
           ></div>
         </div>
 
-        <!-- BLOQUE B: MANUAL PARA HABLAR EN PERSONA (EN LA CALLE / LOCALES) -->
+        <!-- BLOQUE B: MANUAL PARA HABLAR EN PERSONA -->
         <div
           class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
         >
@@ -880,8 +949,7 @@
                 B. Guion para Hablar en Persona (Cuando entrás a un local)
               </h2>
               <p class="text-xs text-stone-500 dark:text-zinc-400">
-                Pasos simples para que no te pongas nervioso y cierres mostrando
-                tu celular en 30 segundos.
+                Pasos simples para cerrar mostrando tu celular en 30 segundos.
               </p>
             </div>
             <span
@@ -903,17 +971,11 @@
               <p class="leading-relaxed text-stone-700 dark:text-zinc-300">
                 <em
                   >"¡Hola! ¿Cómo estás? Soy Santiago, soy de acá de Tucumán. No
-                  te quiero quitar más de 30 segundos: armamos cartas digitales
-                  y sistemas de pedidos/turnos para locales de la zona para que
-                  no pagues comisiones ni mandes listas de precios a mano. Mirá
-                  cómo queda en el celular..."</em
+                  te quiero quitar más de 30 segundos: armamos plataformas web y
+                  apps instalables para gimnasios y comercios para que tus
+                  clientes reserven turnos, vean cuotas y sumen puntos sin pagar
+                  abonos en dólares. Mirá cómo se ve en el celular..."</em
                 >
-              </p>
-              <p
-                class="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold"
-              >
-                Tip: Abrí smartmenu.com.ar en tu teléfono antes de entrar y
-                mostrale cómo suma un pedido y abre WhatsApp.
               </p>
             </div>
 
@@ -933,12 +995,6 @@
                   los armo en 72 horas. ¡Éxitos con el laburo!"</em
                 >
               </p>
-              <p
-                class="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold"
-              >
-                Tip: Anotá el nombre del local en la pestaña "4. Mis
-                Interesados" apenas salís para escribirles a las 48 hs.
-              </p>
             </div>
 
             <div
@@ -951,23 +1007,17 @@
               </span>
               <p class="leading-relaxed text-stone-700 dark:text-zinc-300">
                 <em
-                  >"Si te gusta, no tenés que pagar nada por mes obligatorio:
-                  sale $30.000 o $50.000 por única vez, me pasás tu lista de
-                  precios por WhatsApp y en 3 días hábiles ya lo tenés andando.
-                  ¿Querés que te mande el link a tu WhatsApp así lo mirás?"</em
+                  >"Si te gusta, lo hacemos en pesos, con tu marca y listo en 3
+                  días hábiles. ¿Querés que te mande el enlace de la demo y el
+                  presupuesto detallado a tu WhatsApp así lo mirás
+                  tranquilo?"</em
                 >
-              </p>
-              <p
-                class="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold"
-              >
-                Tip: Conseguir su WhatsApp en persona vale oro. Mandales el link
-                en ese mismo momento.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- BLOQUE C: RESPUESTAS ANTE PREGUNTAS Y OBJECIONES -->
+        <!-- BLOQUE C: OBJECIONES -->
         <div
           class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
         >
@@ -975,22 +1025,16 @@
             <h2 class="text-lg font-black text-stone-900 dark:text-white">
               C. ¿Qué respondo cuando me dicen...? (Objeciones y Preguntas)
             </h2>
-            <p class="text-xs text-stone-500 dark:text-zinc-400">
-              Tocá "Copiar respuesta" y pegala directo en WhatsApp o usala de
-              guía cuando te pregunten.
-            </p>
           </div>
-
           <div id="objections-grid" class="grid md:grid-cols-2 gap-4"></div>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- PESTAÑA 3: PROMPTS IA (LIBRE + PLAN 30 DÍAS + VOLANTES)    -->
+      <!-- PESTAÑA 3: PROMPTS IA                                     -->
       <!-- ========================================================= -->
       <section id="panel-prompts" class="hidden space-y-6">
         <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <!-- OPCIÓN 1 (IZQUIERDA): GENERADOR DE PROMPTS LIBRE -->
           <div
             class="lg:col-span-5 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
           >
@@ -1027,7 +1071,7 @@
                 <textarea
                   id="pr-idea"
                   rows="2"
-                  placeholder="Ej: Promo de viernes para sangucherías en Tucumán / Turnos para barbería sin abono en dólares"
+                  placeholder="Ej: App para gimnasios con sistema de puntos y ranking en Tucumán"
                   class="w-full p-3 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-semibold"
                 ></textarea>
               </div>
@@ -1043,11 +1087,11 @@
                     id="pr-rubro"
                     class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-bold"
                   >
-                    <option value="Gastronomía (Menú Digital)">
-                      Gastronomía
-                    </option>
                     <option value="Gimnasios y Turnos">
                       Gimnasios / Turnos
+                    </option>
+                    <option value="Gastronomía (Menú Digital)">
+                      Gastronomía
                     </option>
                     <option value="Consultorios y Clases">
                       Salud / Educación
@@ -1090,7 +1134,6 @@
               </button>
             </div>
 
-            <!-- Resultado del Generador Libre -->
             <div
               id="custom-prompt-result"
               class="space-y-3 pt-2 border-t border-stone-200 dark:border-zinc-800"
@@ -1141,7 +1184,6 @@
             </div>
           </div>
 
-          <!-- OPCIÓN 2 (DERECHA): PLAN SUGERIDO DE 30 DÍAS -->
           <div
             class="lg:col-span-7 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
           >
@@ -1194,26 +1236,20 @@
           </div>
         </div>
 
-        <!-- VOLANTES / FLYERS LISTOS PARA IMPRIMIR O DEJAR EN LOCALES -->
         <div
           class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
         >
           <div class="border-b border-stone-200 dark:border-zinc-800 pb-3">
             <h2 class="text-lg font-black text-stone-900 dark:text-white">
-              3 Modelos de Volantes / Flyers A6 (Para imprimir o mandar por
-              Estado de WhatsApp)
+              3 Modelos de Volantes / Flyers A6
             </h2>
-            <p class="text-xs text-stone-500 dark:text-zinc-400">
-              Incluye el volante especial para dejar en mostrador o bajo puerta
-              cuando pasás por un local y el dueño no está.
-            </p>
           </div>
           <div id="flyers-grid" class="grid md:grid-cols-3 gap-4"></div>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- PESTAÑA 4: MIS INTERESADOS (ARRANCA EN CERO)              -->
+      <!-- PESTAÑA 4: MIS INTERESADOS                                -->
       <!-- ========================================================= -->
       <section id="panel-leads" class="hidden space-y-6">
         <div
@@ -1227,8 +1263,7 @@
                 Mis Interesados (Libreta de Visitas y Mensajes)
               </h2>
               <p class="text-xs text-stone-500 dark:text-zinc-400">
-                Anotá cada local que visitás o te escribe. Si pasan 2 días sin
-                respuesta, te avisa para que le mandes un saludo.
+                Anotá cada local o gimnasio que visitás o te escribe.
               </p>
             </div>
             <button
@@ -1247,7 +1282,7 @@
               type="text"
               id="ld-business"
               required
-              placeholder="Nombre del local / profesional *"
+              placeholder="Nombre del local / gimnasio *"
               class="min-h-[42px] px-3.5 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-semibold"
             />
             <input
@@ -1267,14 +1302,14 @@
               id="ld-zone"
               class="min-h-[42px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-bold"
             >
+              <option value="Microcentro / Barrio Norte">
+                Microcentro / Barrio Norte
+              </option>
               <option value="Zona La Garza / Circunvalación">
                 Zona La Garza / Circunvalación
               </option>
               <option value="Villa 9 de Julio / Gob. del Campo">
                 Villa 9 de Julio / Gob. del Campo
-              </option>
-              <option value="Microcentro / Barrio Norte">
-                Microcentro / Barrio Norte
               </option>
               <option value="Banda del Río Salí / Alderetes">
                 Banda del Río Salí / Alderetes
@@ -1291,8 +1326,10 @@
               id="ld-rubro"
               class="min-h-[42px] px-3 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-bold"
             >
+              <option value="Gimnasio / Plataforma">
+                Gimnasio / Plataforma
+              </option>
               <option value="Gastronomía">Gastronomía (Menú)</option>
-              <option value="Gimnasio / Turnos">Gimnasio / Turnos</option>
               <option value="Salud / Educación">Salud / Educación</option>
               <option value="Catálogo Comercial">Catálogo Comercial</option>
               <option value="Gestión y Stock">Gestión y Stock</option>
@@ -1319,7 +1356,7 @@
               type="number"
               id="ld-amount"
               step="1000"
-              value="50000"
+              value="200000"
               placeholder="Valor estimado ARS"
               class="min-h-[42px] px-3.5 py-2 rounded-xl border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-xs font-semibold"
             />
@@ -1351,8 +1388,8 @@
                 Trabajos en Curso (Control de Datos y Entrega en 72 hs)
               </h2>
               <p class="text-xs text-stone-500 dark:text-zinc-400">
-                Tu reloj de 72 horas hábiles recién empieza cuando tildás los 5
-                datos que te tiene que dar el cliente.
+                Tu reloj de 72 horas hábiles empieza cuando tildás los 5 datos
+                completos.
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -1379,7 +1416,6 @@
       <!-- PESTAÑA 6: COBROS, MANTENIMIENTO Y MONOTRIBUTO            -->
       <!-- ========================================================= -->
       <section id="panel-money" class="hidden space-y-6">
-        <!-- Guía tranquila para hoy (Relación de dependencia) -->
         <div
           class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-3xl p-5 sm:p-6 space-y-2"
         >
@@ -1401,16 +1437,15 @@
             Como todavía no hiciste tu primera venta y ya tenés tu trabajo en
             blanco,
             <strong>no necesitás inscribirte hoy antes de vender</strong>. Podés
-            empezar cobrando señas y entregas por transferencia o efectivo
-            entregando tu <strong>Presupuesto PDF</strong> como comprobante
-            comercial. Cuando empieces a tener ventas seguidas o un comercio te
-            pida factura oficial, te das de alta en
-            <strong>Monotributo Categoría A</strong> (donde pagás muy poco por
-            mes porque tu obra social y jubilación ya te las cubre tu empleo).
+            cobrar señas y entregas por transferencia o efectivo entregando tu
+            <strong>Presupuesto PDF</strong> como comprobante comercial. Si un
+            cliente te pide factura oficial o empezás a tener ventas seguidas,
+            te das de alta en <strong>Monotributo Categoría A</strong> en menos
+            de 24 hs (pagando solo el impuesto integrado porque tu obra social y
+            jubilación ya las cubre tu empleo).
           </p>
         </div>
 
-        <!-- Medidor de Facturación Anual (Ex-AFIP / ARCA) -->
         <div class="grid lg:grid-cols-12 gap-6">
           <div
             class="lg:col-span-8 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
@@ -1465,7 +1500,6 @@
             </div>
           </div>
 
-          <!-- Cotización USD de tus demos -->
           <div
             class="lg:col-span-4 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-3"
           >
@@ -1473,8 +1507,7 @@
               Dólar Referencial de la Web
             </h3>
             <p class="text-xs text-stone-500 dark:text-zinc-400">
-              Es el valor que usan tus páginas de ejemplo cuando alguien toca
-              "Ver en USD".
+              Valor que usan tus demos cuando alguien toca "Ver en USD".
             </p>
             <div class="flex items-center gap-2 pt-1">
               <span class="text-sm font-black">1 USD = $</span>
@@ -1494,7 +1527,6 @@
           </div>
         </div>
 
-        <!-- Clientes con Mantenimiento Mensual / Anual -->
         <div
           class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4"
         >
@@ -1506,8 +1538,8 @@
                 Clientes con Mantenimiento (Cambios por mes y vencimientos)
               </h2>
               <p class="text-xs text-stone-500 dark:text-zinc-400">
-                Acá anotás solo a quienes contraten el abono de $20.000/mes (o
-                $120.000/año) para contar sus 4 cambios mensuales.
+                Controlá las 4 actualizaciones mensuales incluidas en cada
+                abono.
               </p>
             </div>
             <button
@@ -1527,7 +1559,7 @@
     </main>
 
     <script>
-      const STATE_KEY = "agency_smart_friendly_v2";
+      const STATE_KEY = "agency_smart_friendly_v3";
       const PIN_KEY = "agency_smart_pin_v1";
 
       // =========================================================
@@ -1584,54 +1616,46 @@
           title: "¿Cómo usar tu oficina día a día?",
           html: `
             <p><strong>Esta página es 100% tuya y privada.</strong> Todo lo que escribís queda guardado en este navegador.</p>
-            <p><strong>1. Antes de vender (Hoy):</strong> Usá la pestaña <strong>3. Prompts IA</strong> para crear tus imágenes/videos de Instagram y volantes, y la pestaña <strong>2. Mensajes y Manual</strong> cuando salgas a caminar o te escriban.</p>
-            <p><strong>2. Cuando alguien te pide precio:</strong> Entrá a <strong>1. Presupuestos PDF</strong>, completá su nombre, elegí el plan y tocá <em>"Guardar como PDF"</em> para mandárselo prolijo.</p>
-            <p><strong>3. Cuando te señan un trabajo:</strong> Anotalo en <strong>5. Trabajos en Curso</strong> para controlar que te pase los 5 datos antes de empezar a contar las 72 horas.</p>
+            <p><strong>1. Presupuestos Personalizados o Estándar:</strong> En <strong>1. Presupuestos PDF</strong> podés elegir tanto los planes fijos como el modo <em>Personalizado por Módulos</em> (ideal para gimnasios o sistemas a medida), aplicar una bonificación por lanzamiento y guardar en PDF.</p>
+            <p><strong>2. Mensajes y Prompts:</strong> Usá las pestañas 2 y 3 para copiar mensajes listos para WhatsApp/IG y generar piezas gráficas.</p>
           `,
         },
         presupuesto: {
-          title: "¿Para qué sirve el Presupuesto PDF?",
+          title: "¿Cómo funciona el Presupuesto Personalizado?",
           html: `
-            <p>Cuando un dueño te dice <em>"Pasame por escrito cuánto sale"</em>, este formulario te arma una hoja profesional con tu marca, fecha de vencimiento (7 días) y reglas claras.</p>
-            <p><strong>¿Por qué te protege?</strong> Porque deja escrito que las <strong>72 horas hábiles</strong> empiezan recién cuando te paga la seña del 50% y te manda su logo y lista de precios. Así nadie te puede reclamar demoras si ellos tardan en pasarte sus cosas.</p>
+            <p>Cuando armás una plataforma completa como la de Gimnasios, desglosar cada módulo (Inicio, Panel Cliente/Admin, Puntos y Ranking, Comunidad) hace que el cliente vea todo el valor del sistema ($250.000).</p>
+            <p>Luego aplicás la <strong>Bonificación Lanzamiento / Pago Contado (-$50.000)</strong> para cerrarlo en <strong>$200.000</strong> sin mencionar "sin factura" por escrito.</p>
           `,
         },
         mensajes: {
           title: "¿Cómo usar los Mensajes y el Manual?",
           html: `
-            <p>No hace falta que inventes qué decir cada vez que hablás con alguien.</p>
-            <p>• Arriba ponés el nombre del dueño y del local, y abajo copiás el mensaje exacto para romper el hielo, mandar la demo o recordar un presupuesto.</p>
-            <p>• Más abajo tenés las respuestas listas por si te dicen <em>"Es caro"</em>, <em>"Ya tengo PDF"</em> o <em>"¿Me hacés factura?"</em>.</p>
+            <p>Arriba ponés el nombre del dueño y del local/gimnasio, y abajo copiás el mensaje exacto para romper el hielo, mandar la demo o recordar un presupuesto.</p>
           `,
         },
         prompts: {
           title: "Prompts Libre vs. Plan de 30 Días",
           html: `
-            <p><strong>Opción 1 (Libre):</strong> Si hoy se te ocurre una idea nueva (por ejemplo, una promo del día), la escribís ahí y te arma el texto exacto para pedirle la imagen o el video a Gemini.</p>
-            <p><strong>Opción 2 (Plan de 30 Días):</strong> Si no sabés qué subir hoy, seguís la lista del Día 1 al Día 30 que ya está armada en orden para conseguir tus primeros clientes.</p>
-            <p><strong>Consejo clave:</strong> Los prompts piden a la IA un fondo limpio <em>sin letras inventadas</em> para que después vos le pegues tu logo y precios sin faltas de ortografía.</p>
+            <p><strong>Opción 1 (Libre):</strong> Escribís tu idea y te arma el prompt limpio sin letras inventadas + copy + hashtags.</p>
+            <p><strong>Opción 2 (Plan de 30 Días):</strong> Lista guiada día por día para publicar en redes.</p>
           `,
         },
         interesados: {
-          title: "¿Qué es 'Mis Interesados' (antes llamado CRM)?",
+          title: "¿Qué es 'Mis Interesados'?",
           html: `
-            <p>En marketing a esto le dicen <em>"Embudo CRM"</em>, pero en criollo es simplemente <strong>tu libreta de contactos para no olvidarte de nadie</strong>.</p>
-            <p>Si hoy dejaste un volante en una sanguchería o mandaste una demo por Instagram, lo anotás acá. Si pasan 2 días y no lo volviste a contactar, te muestra un cartelito naranja para que le mandes un mensaje amable.</p>
+            <p>Es tu libreta de contactos y visitas. Si pasan 2 días sin respuesta, te avisa con una etiqueta amarilla para mandarle seguimiento.</p>
           `,
         },
         sla: {
-          title: "¿Qué es 'Trabajos en Curso' (SLA 72 hs)?",
+          title: "¿Qué es 'Trabajos en Curso' (72 hs)?",
           html: `
-            <p>En empresas se le dice <em>"SLA"</em> al compromiso de tiempo de entrega. Vos prometés entregar en <strong>72 horas hábiles</strong>.</p>
-            <p>Acá tenés 5 casillas (Seña, Logo, Lista de precios, Fotos y WhatsApp). <strong>Mientras falte tildar una sola casilla, tu reloj está en pausa.</strong> Si falta algo, tocás el botón verde y te arma el WhatsApp pidiendo solo lo que falta.</p>
+            <p>Mientras falte tildar alguna de las 5 casillas de material, tu reloj de 72 horas hábiles está en pausa.</p>
           `,
         },
         monotributo: {
-          title: "¿Qué significan Abonos, ARCA y Monotributo?",
+          title: "Relación de dependencia y Monotributo",
           html: `
-            <p>• <strong>Abono de mantenimiento:</strong> Es opcional ($20.000/mes) para los clientes que quieren que vos les cambies los precios hasta 4 veces por mes. Si no lo contratan, no pagan nada por mes.</p>
-            <p>• <strong>ARCA (ex-AFIP):</strong> Es el organismo de impuestos en Argentina. La Categoría A del Monotributo te permite facturar hasta <strong>$12.009.410 al año</strong>.</p>
-            <p>• <strong>Tu ventaja:</strong> Como ya trabajás en relación de dependencia, cuando te inscribas en Monotributo no pagás obra social ni jubilación de nuevo (pagás menos de $6.000/mes de impuesto).</p>
+            <p>Al trabajar en blanco, cuando te inscribas en <strong>Monotributo Categoría A</strong> (tope anual $12.009.410), no volvés a pagar obra social ni jubilación: solo abonás el componente impositivo.</p>
           `,
         },
       };
@@ -1652,13 +1676,33 @@
       }
 
       // =========================================================
-      // ESTADO LIMPIO EN CERO + PERSISTENCIA
+      // ESTADO + MÓDULOS PERSONALIZADOS DEL GIMNASIO
       // =========================================================
+      const DEFAULT_GYM_MODULES = [
+        {
+          name: "Sección Inicio (Landing Page, Horarios, Calendario de Clases y Promos)",
+          price: 60000,
+        },
+        {
+          name: "Panel Cliente / Admin (Reservas de Turnos, Estado de Cuotas y Personal)",
+          price: 50000,
+        },
+        {
+          name: "Panel Puntos y Ranking (Gamificación, Desafíos y Canjes)",
+          price: 70000,
+        },
+        {
+          name: "Comunidad Segura (Muro Oficial, Estados Diarios y Motivación)",
+          price: 70000,
+        },
+      ];
+
       const CLEAN_ZERO_STATE = {
         usdRate:
           (window.SMARTMENU_CONFIG && window.SMARTMENU_CONFIG.usdRate) || 1600,
         collectedYear: 0,
         budgetCounter: 1,
+        customModules: JSON.parse(JSON.stringify(DEFAULT_GYM_MODULES)),
         leads: [],
         orders: [],
         maintClients: [],
@@ -1671,9 +1715,14 @@
         try {
           const raw = localStorage.getItem(STATE_KEY);
           if (!raw) return JSON.parse(JSON.stringify(CLEAN_ZERO_STATE));
+          const parsed = JSON.parse(raw);
           return {
             ...JSON.parse(JSON.stringify(CLEAN_ZERO_STATE)),
-            ...JSON.parse(raw),
+            ...parsed,
+            customModules:
+              parsed.customModules && parsed.customModules.length
+                ? parsed.customModules
+                : JSON.parse(JSON.stringify(DEFAULT_GYM_MODULES)),
           };
         } catch {
           return JSON.parse(JSON.stringify(CLEAN_ZERO_STATE));
@@ -1731,22 +1780,22 @@
         state.leads = [
           {
             id: "EJ-1",
-            business: "Ejemplo: Sanguchería El Centro",
-            contact: "Martín",
+            business: "Ejemplo: Smart Menu Gym",
+            contact: "Dueño Gym",
             phone: "3815551234",
             zone: "Microcentro / Barrio Norte",
-            rubro: "Gastronomía",
-            stage: "3. Le mandé la demo",
-            amount: 50000,
+            rubro: "Gimnasio / Plataforma",
+            stage: "4. Le mandé presupuesto (7 días)",
+            amount: 200000,
             lastDate: twoDaysAgo,
           },
         ];
         state.orders = [
           {
             id: "TR-1",
-            business: "Ejemplo: Gimnasio Power",
+            business: "Ejemplo: Smart Menu Gym",
             phone: "3815559876",
-            plan: "Turnos Pro + Panel Dueño ($75.000)",
+            plan: "Plataforma Gym 4 Módulos ($200.000)",
             checks: {
               sena: true,
               logo: true,
@@ -1761,10 +1810,10 @@
         state.maintClients = [
           {
             id: "AB-1",
-            business: "Ejemplo: Bar La Esquina",
+            business: "Ejemplo: Smart Menu Gym",
             phone: "3815554321",
-            planType: "Mensual ($20.000/mes)",
-            amount: 20000,
+            planType: "Mensual ($35.000/mes)",
+            amount: 35000,
             dueDate: today,
             used: 1,
             limit: 4,
@@ -1772,9 +1821,6 @@
         ];
         saveState();
         renderAll();
-        alert(
-          "Se cargaron 3 ejemplos para que pruebes cómo funcionan las pestañas 4, 5 y 6. Cuando quieras, tocá 'Dejar todo en 0'.",
-        );
       }
 
       function clearAllToZero() {
@@ -1793,11 +1839,18 @@
       }
 
       // =========================================================
-      // 1. PRESUPUESTOS PDF
+      // 1. PRESUPUESTOS PDF (ESTÁNDAR + PERSONALIZADO POR MÓDULOS)
       // =========================================================
       const REQUIREMENTS_BY_RUBRO = {
+        "Gimnasio / Plataforma A Medida": [
+          "Logotipo del gimnasio y colores principales de la marca.",
+          "Horarios de apertura semanal (musculación / sala libre) y grilla de clases grupales con días, horarios y profesores a cargo.",
+          "Valores de cuotas vigentes (mensual, trimestral, anual o promociones) y listado opcional de productos/suplementos de barra interna para el sistema de puntos.",
+          "Fotografías reales autorizadas del gimnasio, equipamiento y profesores (o indicación de usar imágenes ilustrativas).",
+          "Número de WhatsApp receptor de consultas, correo electrónico y dirección exacta del gimnasio.",
+        ],
         Gastronomía: [
-          "Logotipo del local en imagen nitida (JPG o PNG) o nombre comercial.",
+          "Logotipo del local en imagen nítida (JPG o PNG) o nombre comercial.",
           "Lista definitiva de comidas, bebidas y precios vigentes en pesos argentinos ($ ARS).",
           "Número de WhatsApp donde el local recibirá los pedidos.",
           "Opcional (en Menú Moderno): hasta 8 fotos reales de platos destacados y alias de transferencia.",
@@ -1821,12 +1874,91 @@
         ],
       };
 
+      function handleServiceChange() {
+        const [code] = document.getElementById("bg-service").value.split("|");
+        const isCustom = code === "custom";
+        document
+          .getElementById("custom-modules-box")
+          .classList.toggle("hidden", !isCustom);
+        document.getElementById("bg-discount").value = isCustom ? 50000 : 0;
+        renderCustomModulesEditor();
+        renderBudgetPreview();
+      }
+
+      function renderCustomModulesEditor() {
+        const container = document.getElementById("custom-modules-list");
+        container.innerHTML = state.customModules
+          .map(
+            (m, idx) => `
+            <div class="flex items-center gap-1.5">
+              <input
+                type="text"
+                value="${m.name.replace(/"/g, "&quot;")}"
+                oninput="updateCustomModule(${idx}, 'name', this.value)"
+                class="flex-1 min-h-[36px] px-2.5 py-1 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-semibold"
+              />
+              <input
+                type="number"
+                value="${m.price}"
+                step="5000"
+                oninput="updateCustomModule(${idx}, 'price', Number(this.value))"
+                class="w-24 min-h-[36px] px-2 py-1 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-black text-right"
+              />
+              <button
+                type="button"
+                onclick="removeCustomModule(${idx})"
+                class="w-8 min-h-[36px] rounded-lg bg-red-500/15 text-red-600 text-xs font-bold"
+              >
+                ✕
+              </button>
+            </div>
+          `,
+          )
+          .join("");
+      }
+
+      function updateCustomModule(idx, field, val) {
+        if (!state.customModules[idx]) return;
+        state.customModules[idx][field] = val;
+        saveState();
+        renderBudgetPreview();
+      }
+
+      function addCustomModule() {
+        state.customModules.push({
+          name: "Nuevo Módulo / Funcionalidad",
+          price: 30000,
+        });
+        saveState();
+        renderCustomModulesEditor();
+        renderBudgetPreview();
+      }
+
+      function removeCustomModule(idx) {
+        if (state.customModules.length <= 1) return;
+        state.customModules.splice(idx, 1);
+        saveState();
+        renderCustomModulesEditor();
+        renderBudgetPreview();
+      }
+
+      function loadGymPreset() {
+        state.customModules = JSON.parse(JSON.stringify(DEFAULT_GYM_MODULES));
+        document.getElementById("bg-discount").value = 50000;
+        document.getElementById("bg-maintenance").value =
+          "Abono Mantenimiento Mensual (hasta 4 actualizaciones/mes)|35000";
+        saveState();
+        renderCustomModulesEditor();
+        renderBudgetPreview();
+      }
+
       function renderBudgetPreview() {
         const clientName =
-          document.getElementById("bg-client-name").value.trim() || "Cliente";
+          document.getElementById("bg-client-name").value.trim() ||
+          "Dirección / Titular";
         const businessName =
           document.getElementById("bg-business-name").value.trim() ||
-          "Comercio / Profesional";
+          "SMART MENU GYM";
         const phone = document.getElementById("bg-client-phone").value.trim();
         const validDays =
           Number(document.getElementById("bg-validity-days").value) || 7;
@@ -1834,7 +1966,21 @@
         const [code, rubro, serviceTitle, basePriceStr] = document
           .getElementById("bg-service")
           .value.split("|");
-        const basePrice = Number(basePriceStr) || 0;
+        const isCustom = code === "custom";
+        const basePrice = isCustom
+          ? state.customModules.reduce(
+              (acc, m) => acc + (Number(m.price) || 0),
+              0,
+            )
+          : Number(basePriceStr) || 0;
+
+        const discount = Math.max(
+          0,
+          Number(document.getElementById("bg-discount").value) || 0,
+        );
+        const depositPct =
+          Number(document.getElementById("bg-deposit-pct").value) || 50;
+        const remainderPct = 100 - depositPct;
 
         const [maintLabel, maintPriceStr] = document
           .getElementById("bg-maintenance")
@@ -1868,27 +2014,55 @@
         document.getElementById("doc-meta").innerText =
           `${rubro}${phone ? ` • Tel: ${phone}` : ""}`;
 
-        const rows = [
-          { label: serviceTitle, price: formatARS(basePrice) },
-          {
-            label: domainLabel,
-            price: domainPrice === 0 ? "Incluido ($0)" : formatARS(domainPrice),
-          },
-          {
-            label: "Código QR en alta resolución + Guía PDF de uso",
-            price: "Bonificado ($0)",
-          },
-        ];
-        if (extraPdf > 0)
+        const rows = [];
+        if (isCustom) {
+          state.customModules.forEach((m) => {
+            rows.push({
+              label: m.name,
+              price: formatARS(m.price),
+            });
+          });
+        } else {
+          rows.push({ label: serviceTitle, price: formatARS(basePrice) });
+        }
+
+        rows.push({
+          label: domainLabel,
+          price: domainPrice === 0 ? "Bonificado ($0)" : formatARS(domainPrice),
+        });
+        rows.push({
+          label:
+            "App Instalable (PWA Android/iPhone) + Código QR HD + Guía PDF de uso",
+          price: "Bonificado ($0)",
+        });
+
+        if (extraPdf > 0) {
           rows.push({
-            label: "Versión PDF A4 lista para imprimir en mesas/mostrador",
+            label: "Versión PDF A4 lista para imprimir en mostrador/sala",
             price: formatARS(extraPdf),
           });
-        if (extraTraining > 0)
+        }
+        if (extraTraining > 0) {
           rows.push({
             label: "Capacitación presencial personalizada en Tucumán",
             price: formatARS(extraTraining),
           });
+        }
+
+        const grossSetup = basePrice + domainPrice + extraPdf + extraTraining;
+        if (discount > 0) {
+          rows.push({
+            label: "Subtotal Desarrollo Web & App",
+            price: formatARS(grossSetup),
+            isSubtotal: true,
+          });
+          rows.push({
+            label: "Bonificación Lanzamiento / Pago Contado",
+            price: `- ${formatARS(discount)}`,
+            isDiscount: true,
+          });
+        }
+
         rows.push({
           label: `Mantenimiento: ${maintLabel}`,
           price: maintPrice === 0 ? "$0" : formatARS(maintPrice),
@@ -1897,28 +2071,55 @@
         document.getElementById("doc-items-body").innerHTML = rows
           .map(
             (r) => `
-            <tr>
-              <td class="py-2 px-3 text-stone-800">${r.label}</td>
-              <td class="py-2 px-3 text-right font-extrabold text-stone-900 whitespace-nowrap">${r.price}</td>
+            <tr class="${r.isDiscount ? "bg-emerald-50 text-emerald-900 font-bold" : r.isSubtotal ? "bg-stone-50 font-bold" : ""}">
+              <td class="py-2 px-3 ${r.isDiscount ? "text-emerald-900" : "text-stone-800"}">${r.label}</td>
+              <td class="py-2 px-3 text-right font-extrabold ${r.isDiscount ? "text-emerald-700" : "text-stone-900"} whitespace-nowrap">${r.price}</td>
             </tr>
           `,
           )
           .join("");
 
-        const initialTotal =
-          basePrice + domainPrice + extraPdf + extraTraining + maintPrice;
-        const deposit = Math.round(initialTotal * 0.5);
+        const netSetupTotal = Math.max(0, grossSetup - discount);
+        const deposit = Math.round(netSetupTotal * (depositPct / 100));
 
         document.getElementById("doc-total").innerText =
-          formatARS(initialTotal);
+          formatARS(netSetupTotal);
+        document.getElementById("doc-payment-terms").innerHTML =
+          `Forma de pago: <strong>${depositPct}% de seña</strong> para iniciar + <strong>${remainderPct}% contra entrega</strong>.`;
         document.getElementById("doc-deposit").innerText =
-          `Seña para iniciar (50%): ${formatARS(deposit)}`;
+          `Seña para iniciar (${depositPct}%): ${formatARS(deposit)}`;
+
+        const maintNoteEl = document.getElementById("doc-maint-note");
+        if (maintPrice > 0) {
+          const isAnnual = maintLabel.toLowerCase().includes("anual");
+          maintNoteEl.innerText = isAnnual
+            ? `• Abono Mantenimiento Anual opcional: ${formatARS(maintPrice)}/año (ahorro de $170.000 respecto al plan mensual).`
+            : `• Abono Mantenimiento Mensual: ${formatARS(maintPrice)}/mes (1° mes bonificado / inicia tras la entrega).`;
+        } else {
+          maintNoteEl.innerText = "";
+        }
 
         const reqs =
-          REQUIREMENTS_BY_RUBRO[rubro] || REQUIREMENTS_BY_RUBRO["Gastronomía"];
+          REQUIREMENTS_BY_RUBRO[rubro] ||
+          REQUIREMENTS_BY_RUBRO["Gimnasio / Plataforma A Medida"];
         document.getElementById("doc-requirements").innerHTML = reqs
           .map((r) => `<li>${r}</li>`)
           .join("");
+
+        document.getElementById("doc-legal-box").innerHTML = `
+          <p class="font-extrabold text-stone-800 uppercase">
+            3. Condiciones Comerciales y Resguardo Legal:
+          </p>
+          <p>
+            • <strong>Inicio de plazo:</strong> Las 72 horas hábiles de desarrollo comienzan a contarse únicamente una vez acreditada la seña del <strong>${depositPct}%</strong> y recibida la totalidad del material detallado en el punto 2.
+          </p>
+          <p>
+            • <strong>Alcance del servicio:</strong> SmartMenu provee la herramienta web digital. No intermedia en ventas, cobros, entregas ni atención entre el comercio/profesional y sus clientes finales. El cliente declara poseer derechos de uso sobre los logotipos y fotografías suministrados.
+          </p>
+          <p>
+            • <strong>Mantenimiento y abonos:</strong> En caso de contratar abono mensual o anual, incluye hasta 4 solicitudes de actualización de precios/textos/fotos por mes calendario (no acumulables). La mora superior a 10 días corridos habilita la suspensión temporal del enlace hasta regularizar el saldo.
+          </p>
+        `;
       }
 
       function sendBudgetWhatsApp() {
@@ -1926,17 +2127,25 @@
           document.getElementById("bg-client-name").value.trim() || "Hola";
         const businessName =
           document.getElementById("bg-business-name").value.trim() ||
-          "tu negocio";
+          "tu gimnasio";
         const rawPhone = document
           .getElementById("bg-client-phone")
           .value.replace(/\D/g, "");
-        const [, , serviceTitle] = document
+        const [code, , serviceTitle] = document
           .getElementById("bg-service")
           .value.split("|");
         const totalTxt = document.getElementById("doc-total").innerText;
         const validTxt = document.getElementById("doc-valid-until").innerText;
+        const depositPct =
+          Number(document.getElementById("bg-deposit-pct").value) || 50;
+        const remainderPct = 100 - depositPct;
 
-        const msg = `Hola ${clientName}! Te paso el resumen del presupuesto de *SmartMenu* para *${businessName}*:\n\n▪️ *Servicio:* ${serviceTitle}\n▪️ *Inversión Total:* ${totalTxt} (50% seña para iniciar + 50% al entregar)\n▪️ *Entrega:* 72 hs hábiles una vez recibido tu material\n▪️ *Validez:* hasta el ${validTxt}\n\n¡Cualquier duda lo vemos sin compromiso!`;
+        const labelService =
+          code === "custom"
+            ? "Plataforma Web & App Completa (Inicio, Panel Cliente/Admin, Puntos y Ranking, Comunidad)"
+            : serviceTitle;
+
+        const msg = `Hola ${clientName}! Te paso el resumen del presupuesto de *SmartMenu* para *${businessName}*:\n\n▪️ *Plataforma:* ${labelService}\n▪️ *Inversión Total (con Bonificación Lanzamiento):* ${totalTxt} (${depositPct}% seña para iniciar + ${remainderPct}% al entregar)\n▪️ *Incluye:* Subdominio .smartmenu.com.ar bonificado, App instalable (Android/iPhone) y QR HD\n▪️ *Entrega:* 72 hs hábiles una vez recibido el material\n▪️ *Validez:* hasta el ${validTxt}\n\n¡Cualquier duda lo vemos sin compromiso!`;
 
         const url = rawPhone
           ? `https://wa.me/54${rawPhone}?text=${encodeURIComponent(msg)}`
@@ -1949,7 +2158,9 @@
           .getElementById("bg-business-name")
           .value.trim();
         if (!business) {
-          alert("Escribí primero el nombre del negocio en el presupuesto.");
+          alert(
+            "Escribí primero el nombre del negocio/gimnasio en el presupuesto.",
+          );
           return;
         }
         const contact =
@@ -1957,9 +2168,18 @@
         const phone = document
           .getElementById("bg-client-phone")
           .value.replace(/\D/g, "");
-        const [, rubro, , basePriceStr] = document
+        const [code, rubro, , basePriceStr] = document
           .getElementById("bg-service")
           .value.split("|");
+        const discount =
+          Number(document.getElementById("bg-discount").value) || 0;
+        const gross =
+          code === "custom"
+            ? state.customModules.reduce(
+                (acc, m) => acc + (Number(m.price) || 0),
+                0,
+              )
+            : Number(basePriceStr) || 50000;
 
         state.leads.unshift({
           id: "INT-" + Date.now().toString().slice(-4),
@@ -1969,7 +2189,7 @@
           zone: "Tucumán",
           rubro,
           stage: "4. Le mandé presupuesto (7 días)",
-          amount: Number(basePriceStr) || 50000,
+          amount: Math.max(0, gross - discount),
           lastDate: new Date().toISOString().split("T")[0],
         });
         state.budgetCounter += 1;
@@ -1995,34 +2215,34 @@
 
         const templates = [
           {
-            title: "1. Primer contacto (En frío)",
+            title: "1. Primer contacto (Gym / Negocio)",
             tag: "Instagram / WhatsApp",
-            text: `¡Hola ${owner}! ¿Cómo estás? Soy Santiago de SmartMenu Tucumán. Vi lo que hacen en *${place}* y te quería mostrar cómo funciona nuestro *${serviceName}* para recibir pedidos/turnos ordenados por WhatsApp sin pagar comisiones por venta. Mirá cómo se ve desde el celular acá: ${demoUrl}`,
+            text: `¡Hola ${owner}! ¿Cómo estás? Soy Santiago de SmartMenu Tucumán. Vi lo que hacen en *${place}* y armé una demo interactiva de *${serviceName}* (instalable como App en Android y iPhone, con calendario de clases, panel de cuotas, sistema de puntos y comunidad). Mirá cómo se ve desde el celular acá: ${demoUrl}`,
           },
           {
-            title: "2. Cuando preguntan precios",
-            tag: "Respuesta rápida",
-            text: `¡Hola ${owner}! Te cuento rápido: en SmartMenu trabajamos con **pago único** (sin abonos obligatorios en dólares). Para *${place}*, el *${serviceName}* arranca desde $30.000 / $50.000 por única vez e incluye tu enlace web, código QR y entrega en 72 horas hábiles. ¿Querés que te arme un presupuesto exacto sin compromiso?`,
+            title: "2. Envío de Presupuesto con Bonificación",
+            tag: "Cierre comercial",
+            text: `¡Hola ${owner}! Te adjunto el presupuesto detallado para *${place}*. El desarrollo completo de los 4 módulos tiene un valor regular de $250.000, pero aplicando la **Bonificación Lanzamiento** te queda en **$200.000 final** (pago único, 50% seña y 50% al entregar) con subdominio .smartmenu.com.ar bonificado y entrega en 72 hs hábiles.`,
           },
           {
             title: "3. Pedir datos para arrancar",
             tag: "Post-Seña",
-            text: `¡Genial ${owner}, arrancamos con *${place}*! Para activar el plazo de entrega de 72 horas hábiles, pasame por acá cuando puedas:\n1️⃣ Tu logo o nombre del local\n2️⃣ La lista de precios / horarios en pesos\n3️⃣ Fotos (si elegiste plan con fotos)\n4️⃣ Confirmación de este WhatsApp para recibir pedidos.`,
+            text: `¡Genial ${owner}, arrancamos con *${place}*! Para activar el plazo de entrega de 72 horas hábiles, pasame por acá cuando puedas:\n1️⃣ Logo y colores del gimnasio\n2️⃣ Horarios de apertura y grilla de clases con profesores\n3️⃣ Valores de cuotas vigentes (y productos si querés sumar al ranking)\n4️⃣ Fotos del local y confirmación de WhatsApp receptor.`,
           },
           {
             title: "4. Seguimiento amable (48 hs)",
             tag: "Recordatorio",
-            text: `¡Hola ${owner}! ¿Cómo va todo en *${place}*? Te escribo cortito para saber si pudiste chusmear la demo que te pasé el otro día. Cualquier duda o si querés que le cambiemos algo al presupuesto, avisame tranquilo.`,
+            text: `¡Hola ${owner}! ¿Cómo va todo en *${place}*? Te escribo cortito para saber si pudiste probar la demo y ver el presupuesto que te pasé. Cualquier ajuste o duda que tengas, avisame tranquilo.`,
           },
           {
-            title: "5. Cobro de seña (50%)",
-            tag: "Cierre",
-            text: `¡Perfecto ${owner}! Para congelar el precio del presupuesto y reservar tu lugar en producción para *${place}*, se abona el 50% de seña por transferencia y el 50% restante recién cuando te entrego la web funcionando. Te paso mi Alias por acá: [TU ALIAS]`,
+            title: "5. Cobro de seña",
+            tag: "Inicio de obra",
+            text: `¡Perfecto ${owner}! Para congelar la bonificación del presupuesto y reservar tu lugar en producción para *${place}*, se abona la seña por transferencia y el saldo recién cuando te entrego la plataforma funcionando. Te paso mi Alias por acá: [TU ALIAS]`,
           },
           {
             title: "6. Entrega final con QR",
             tag: "Entrega",
-            text: `¡Buenas noticias ${owner}! Ya quedó publicada la web de *${place}* 🚀\n\n🔗 Tu enlace: https://[tunegocio].smartmenu.com.ar\n\nTe adjunto también tu **Código QR** en alta calidad y la **Guía PDF de uso**. ¡Muchos éxitos con las ventas!`,
+            text: `¡Buenas noticias ${owner}! Ya quedó publicada la plataforma de *${place}* 🚀\n\n🔗 Tu enlace: https://[tunegocio].smartmenu.com.ar\n\nTe adjunto también tu **Código QR** en alta calidad y la **Guía PDF de uso**. ¡Muchos éxitos!`,
           },
         ];
 
@@ -2056,36 +2276,20 @@
 
       const OBJECTIONS_LIST = [
         {
-          q: "“Ya tengo un PDF o subo las fotos a Instagram”",
-          a: "Está buenísimo para mostrar, pero el PDF obliga al cliente a hacer zoom y después escribirte todo a mano por chat. Con SmartMenu el cliente toca lo que quiere, ve el total sumado y te manda el pedido ya armado a WhatsApp en 10 segundos.",
+          q: "“Ya manejamos todo por Instagram o grupos de WhatsApp”",
+          a: "Instagram sirve bárbaro para atraer gente nueva, pero los horarios y precios de cuotas se pierden entre publicaciones. Con tu propia App web tenés todo ordenado 24/7, los socios reservan clase solos y además ganás reseñas de 5 estrellas en Google gracias al sistema de puntos.",
         },
         {
-          q: "“Me parece caro / Ahora no tengo plata”",
-          a: "Te entiendo perfectamente. Por eso no cobramos abonos mensuales obligatorios ni comisiones por venta: con que te entren 3 o 4 pedidos extra en el mes gracias a tener el link en tu Instagram y estados de WhatsApp, la web ya se pagó sola para siempre.",
+          q: "“Me parece una inversión grande ahora”",
+          a: "Pensalo así: son 4 herramientas en 1 (Web, Panel de Cuotas/Reservas, Puntos y Comunidad) por pago único en pesos, sin abonos en dólares. Con sumar apenas 6 o 7 socios nuevos o retener alumnos con los puntos y el pase anual, la plataforma se paga sola.",
         },
         {
-          q: "“Ya trabajo con PedidosYa / Rappi”",
-          a: "Las apps sirven para que te conozca gente nueva, pero te cobran entre el 25% y el 35% de cada venta. SmartMenu es para tus clientes habituales y los que te siguen en Instagram: ahí no pagás ni un peso de comisión.",
+          q: "“¿Tengo que pagar mantenimiento todos los meses sí o sí?”",
+          a: "El abono mensual de $35.000 (o $250.000 anual con ahorro de $170.000) incluye hosting, soporte y hasta 4 actualizaciones por mes para que no te preocupes por nada técnico.",
         },
         {
-          q: "“No sé usar tecnología / No tengo tiempo”",
-          a: "No tenés que programar ni configurar nada. Vos me pasás tu lista de precios por WhatsApp como la tengas y yo te entrego todo armado en 72 horas listo para usar, junto con una guía en PDF súper simple.",
-        },
-        {
-          q: "“¿Tengo que pagar todos los meses sí o sí?”",
-          a: "No, el pago inicial es por única vez y tu página queda online. El abono mensual de $20.000 es 100% opcional por si querés delegarme hasta 4 cambios de precios por mes; si no, no pagás mensualidad.",
-        },
-        {
-          q: "“¿Cómo me facturás si recién arrancás?”",
-          a: "Trabajamos con presupuesto formal detallado por escrito (50% de seña y 50% al entregar). Si tu empresa o estudio necesita factura electrónica oficial, la emitimos sin problema.",
-        },
-        {
-          q: "“¿Puedo cambiar los precios yo mismo?”",
-          a: "¡Sí! Si elegís la versión con Panel Dueño, entrás con tu clave desde el celular y cambiás precios o pausás productos en el acto sin depender de nadie.",
-        },
-        {
-          q: "“Lo voy a pensar / Lo hablo con mi socio”",
-          a: "Perfecto, charlalo tranquilo. Te dejo el presupuesto válido por 7 días así te mantiene este precio. En dos días te escribo cortito por si les quedó alguna duda para mostrarle a tu socio.",
+          q: "“¿Me hacés factura?”",
+          a: "Trabajamos con presupuesto formal detallado por escrito (50% de seña y 50% al entregar). Si tu gimnasio necesita Factura C electrónica oficial, la emitimos sin problema.",
         },
       ];
 
@@ -2113,21 +2317,21 @@
       }
 
       // =========================================================
-      // 3. GENERADOR DE PROMPTS LIBRE + PLAN 30 DÍAS + VOLANTES
+      // 3. PROMPTS IA + PLAN 30 DÍAS + VOLANTES
       // =========================================================
       function generateCustomPrompt() {
         const idea =
           document.getElementById("pr-idea").value.trim() ||
-          "Promoción de carta digital sin comisiones en Tucumán";
+          "Plataforma web y App instalable para gimnasios en Tucumán";
         const rubro = document.getElementById("pr-rubro").value;
         const format = document.getElementById("pr-format").value;
 
         const isVideo = format.includes("Video");
         const promptVisual = isVideo
-          ? `Video vertical 9:16 de 20 segundos, estilo comercial moderno y limpio. Escena principal: manos de un cliente usando un smartphone moderno en un local de ${rubro} en Argentina, mostrando una interfaz web oscura elegante con detalles en verde esmeralda (#064E3B) y botones naranja vibrante (#F97316). Idea central: "${idea}". Iluminación cinematográfica cálida, transiciones dinámicas, SIN texto generado por IA en pantalla (dejar espacio limpio arriba y abajo para agregar titulares y logotipo luego).`
-          : `Diseño publicitario ${format}, estilo corporativo moderno y limpio. Fondo degradado elegante en verde esmeralda profundo (#064E3B) y negro carbón, con acentos luminosos en naranja vibrante (#F97316). En el centro, mockup fotorrealista 3D de un smartphone mostrando una plataforma web moderna para ${rubro} vinculada a la idea: "${idea}". Iluminación de estudio, alto contraste, SIN texto ni letras inventadas en la imagen (dejar márgenes limpios arriba y abajo para insertar titular, precio en ARS y logotipo de marca).`;
+          ? `Video vertical 9:16 de 20 segundos, estilo comercial moderno y limpio. Escena principal: smartphone moderno en un local de ${rubro} en Argentina, mostrando una interfaz web oscura elegante con detalles en verde esmeralda (#064E3B) y botones naranja vibrante (#F97316). Idea central: "${idea}". SIN texto generado por IA en pantalla.`
+          : `Diseño publicitario ${format}, estilo corporativo moderno y limpio. Fondo degradado elegante en verde esmeralda profundo (#064E3B) y negro carbón, con acentos en naranja vibrante (#F97316). Mockup fotorrealista 3D de un smartphone mostrando una plataforma web moderna para ${rubro} vinculada a: "${idea}". SIN texto ni letras inventadas en la imagen.`;
 
-        const copyText = `🚀 ${idea.toUpperCase()}\n\nDigitalizá tu negocio de ${rubro} con SmartMenu: sin comisiones por venta, sin abonos en dólares y listo en 72 horas hábiles.\n\n📲 Probá la demo en vivo en el link de nuestra bio (smartmenu.com.ar) o escribinos por WhatsApp.\n\n#SmartMenu #Tucuman #EmprendedoresTucuman #MenuDigital #TurnosOnline #VentasWhatsApp #MarketingLocal`;
+        const copyText = `🚀 ${idea.toUpperCase()}\n\nDigitalizá tu negocio de ${rubro} con SmartMenu: pago único en pesos, sin comisiones y listo en 72 horas hábiles.\n\n📲 Probá la demo en vivo en smartmenu.com.ar o escribinos por WhatsApp.\n\n#SmartMenu #Tucuman #EmprendedoresTucuman #GimnasiosTucuman #TurnosOnline`;
 
         document.getElementById("out-prompt-visual").value = promptVisual;
         document.getElementById("out-prompt-copy").value = copyText;
@@ -2143,236 +2347,12 @@
           copy: "Llegó SmartMenu a Tucumán 🚀 Carta digital, catálogos y turnos online en pesos argentinos y sin comisiones. Mirá las demos en smartmenu.com.ar #SmartMenu #Tucuman",
         },
         {
-          day: 2,
-          week: 1,
-          title: "Chau PDFs pesados en WhatsApp",
-          prompt:
-            "Placa 3:4 comparativa visual: lado izquierdo pantalla borrosa haciendo zoom en PDF, lado derecho menú web nítido con botón naranja de sumar pedido, fondo verde oscuro, sin letras.",
-          copy: "Si tus clientes tienen que hacer zoom a un PDF para ver tus precios, estás perdiendo ventas. Pasate al Menú Clásico desde $30.000 por única vez. #MenuDigital #GastronomiaTucuman",
-        },
-        {
-          day: 3,
-          week: 1,
-          title: "0% Comisiones vs Apps de Delivery",
-          prompt:
-            "Placa 3:4 minimalista verde esmeralda y naranja, ilustración 3D de billetera y celular recibiendo pedido directo por WhatsApp, iluminación de estudio, sin texto.",
-          copy: "¿Por qué regalar el 30% de cada pedido en comisiones? Recibí los pedidos armados directo en tu WhatsApp con 0% comisión. #BaresTucuman #Sangucherias",
-        },
-        {
-          day: 4,
-          week: 1,
-          title: "Reel: Cómo arma un pedido tu cliente en 15s",
-          prompt:
-            "Video vertical 9:16, persona tocando platos en un menú web oscuro con botones naranjas en su celular y abriendo el ticket listo en WhatsApp, sin texto superpuesto.",
-          copy: "Así de fácil te compran tus clientes con el Menú Moderno ($50.000 pago único). Probá la demo en smartmenu.com.ar #ReelTucuman #MenuInteractivo",
-        },
-        {
-          day: 5,
-          week: 1,
-          title: "Pedidos por Mesa (1 a 30) para Bares",
-          prompt:
-            "Placa 3:4 de mesa de cervecería artesanal con soporte acrílico QR elegante en verde y naranja, fondo desenfocado cálido, sin texto.",
-          copy: "¿Tenés bar o cervecería? Tus clientes escanean el QR de la Mesa 4 y el pedido cae directo en tu pantalla de caja. #CerveceriasTucuman #Bares",
-        },
-        {
-          day: 6,
-          week: 1,
-          title: "Entrega en 72 horas hábiles",
-          prompt:
-            "Placa 3:4 con reloj cronómetro 3D naranja brillante sobre fondo verde esmeralda oscuro y smartphone listo, estilo corporativo limpio, sin texto.",
-          copy: "Nos pasás tu lista de precios hoy y en 72 horas hábiles tenés tu web funcionando. Soporte humano en Tucumán. #EmprenderEnTucuman #SmartMenu",
-        },
-        {
-          day: 7,
-          week: 1,
-          title: "Resumen Planes Gastronomía ($30k / $50k / $90k)",
-          prompt:
-            "Carrusel 1:1 fondo verde esmeralda elegante con 3 podios minimalistas en naranja y blanco para insertar precios, sin letras.",
-          copy: "Elegí el plan ideal para tu local gastronómico: Clásico ($30k), Moderno ($50k) o con Panel Caja en Vivo ($90k). Pago único. #SmartMenu",
-        },
-        {
-          day: 8,
-          week: 2,
-          title: "Smart Catálogos para Comercios",
-          prompt:
-            "Placa 3:4 mostrando smartphone con catálogo moderno de productos y buscador rápido, fondo verde esmeralda y acentos naranjas, sin texto.",
-          copy: "Dejá de mandar 20 fotos sueltas cada vez que te preguntan precio. Armá tu Smart Catálogo por $50.000 pago único. #ComerciosTucuman #CatalogoDigital",
-        },
-        {
-          day: 9,
-          week: 2,
-          title: "Catálogo para Repuestos y Lubricentros",
-          prompt:
-            "Placa 3:4 de taller o lubricentro moderno con tablet/celular mostrando filtros y aceites ordenados, paleta verde oscuro y naranja, sin texto.",
-          copy: "Ideal para casas de repuestos, lubricentros y ferreterías: tus clientes buscan el producto y te mandan la consulta lista a WhatsApp. #Repuestos #Tucuman",
-        },
-        {
-          day: 10,
-          week: 2,
-          title: "Catálogo para Indumentaria y Showrooms",
-          prompt:
-            "Placa 3:4 estética de showroom moderno con smartphone exhibiendo prendas con talle y color, tonos verde esmeralda y naranja, sin texto.",
-          copy: "¿Tenés showroom o tienda de ropa? Mostrá talles, colores y precios actualizados en un solo link para tu bio de Instagram. #ShowroomTucuman #ModaTucuman",
-        },
-        {
-          day: 11,
-          week: 2,
-          title: "Reel: Buscador instantáneo en Catálogo",
-          prompt:
-            "Video 9:16 mostrando dedos escribiendo en el buscador de un catálogo web en celular y filtrando productos al instante, sin texto.",
-          copy: "Tus clientes encuentran lo que buscan en 2 segundos y te escriben listos para comprar. Mirá la demo en smartmenu.com.ar/catalogos.html #CatalogoWeb",
-        },
-        {
-          day: 12,
-          week: 2,
-          title: "Sistema de Gestión y Stock ($120.000)",
-          prompt:
-            "Placa 3:4 de mostrador comercial con laptop y celular sincronizados mostrando barras de inventario en verde esmeralda y naranja, sin texto.",
-          copy: "¿Necesitás controlar stock, caja y clientes en un solo lugar? Conocé nuestro Sistema Integral de Gestión por $120.000 pago único. #ControlDeStock #Pymes",
-        },
-        {
-          day: 13,
-          week: 2,
-          title: "Descuento de Stock en Vivo al Vender",
-          prompt:
-            "Placa 3:4 minimalista con íconos 3D de cajas de inventario y carrito de compras conectados por línea naranja sobre fondo verde oscuro, sin texto.",
-          copy: "Cuando un cliente te pide por la web, podés descontar el stock en tiempo real desde tu panel. #GestionComercial #Tucuman",
-        },
-        {
-          day: 14,
-          week: 2,
-          title: "Subdominio Gratis vs Dominio Propio",
-          prompt:
-            "Placa 3:4 con barra de navegador 3D elegante en verde y naranja mostrando candado de seguridad SSL, sin texto.",
-          copy: "Todos nuestros planes incluyen tu dirección web profesional .smartmenu.com.ar sin cargo, o registramos tu propio .com.ar. #WebProfesional",
-        },
-        {
-          day: 15,
-          week: 2,
-          title: "Mitad de Mes: Pedí tu Demo sin Cargo",
-          prompt:
-            "Placa 3:4 llamativa con botón 3D naranja central y destellos sutiles sobre fondo verde esmeralda profundo, sin letras.",
-          copy: "¿Querés ver cómo quedaría tu negocio antes de contratar? Escribinos por WhatsApp y te mostramos la demo de tu rubro. #SmartMenuTucuman",
-        },
-        {
           day: 16,
           week: 3,
-          title: "Gimnasios: Chau Software en Dólares",
+          title: "Gimnasios: Plataforma Web & App Instalable",
           prompt:
-            "Placa 3:4 de gimnasio moderno con smartphone mostrando cupos de clases en verde y naranja, iluminación energética, sin texto.",
-          copy: "¿Seguís pagando sistemas de turnos en dólares todos los meses? Pasate a Turnos SmartMenu en pesos argentinos desde $35.000 pago único. #GimnasiosTucuman #Fitness",
-        },
-        {
-          day: 17,
-          week: 3,
-          title: "Control de Cupos en Vivo (15 → 14)",
-          prompt:
-            "Placa 3:4 de clase de spinning o zumba con tarjeta 3D flotante verde y naranja indicando disponibilidad, sin letras.",
-          copy: "Cuando un alumno reserva su lugar en Zumba o Spinning, el cupo se descuenta solo en tiempo real. #CrossfitTucuman #TurnosGym",
-        },
-        {
-          day: 18,
-          week: 3,
-          title: "Consultorios de Salud (Psicología, Pediatría)",
-          prompt:
-            "Placa 3:4 de consultorio luminoso y profesional con smartphone mostrando agenda limpia en verde esmeralda y naranja, sin texto.",
-          copy: "Para psicólogos, nutricionistas y médicos: tus pacientes reservan turno según tus horarios libres sin interrumpir tu consulta. #SaludTucuman #Consultorios",
-        },
-        {
-          day: 19,
-          week: 3,
-          title: "Profesores Particulares y Academias",
-          prompt:
-            "Placa 3:4 de escritorio de estudio moderno con laptop y celular mostrando horarios de clases particulares en verde y naranja, sin texto.",
-          copy: "¿Das clases particulares o idiomas? Organizá tus horarios semanales y recibí reservas confirmadas con WhatsApp del alumno. #ClasesParticulares #UNT",
-        },
-        {
-          day: 20,
-          week: 3,
-          title: "Reel: 5 Formatos de Agenda en 1 Clic",
-          prompt:
-            "Video 9:16 mostrando cómo cambia la vista de agenda en el celular entre tarjetas, botones rápidos y grilla semanal, sin texto.",
-          copy: "Cada profesional atiende distinto: por eso tu web de turnos se adapta a tarjetas, estilo Calendly o grilla semanal. #TurnosOnline",
-        },
-        {
-          day: 21,
-          week: 3,
-          title: "Vista Cliente vs Vista Dueño en Turnos",
-          prompt:
-            "Placa 3:4 dividida en dos pantallas de celular: una para reservar y otra para bloquear horarios como dueño, paleta verde y naranja, sin texto.",
-          copy: "Con Turnos Pro ($75.000) tenés tu propio panel para bloquear horarios o liberar cupos desde el celular. #AgendaDigital",
-        },
-        {
-          day: 22,
-          week: 3,
-          title: "Link en Bio de Instagram que Convierte",
-          prompt:
-            "Placa 3:4 mockup 3D de perfil de Instagram en smartphone con flecha naranja apuntando al enlace de la biografía, fondo verde oscuro, sin texto.",
-          copy: "Convertí tus visitas de Instagram en reservas y pedidos las 24 horas poniendo tu link de SmartMenu en la bio. #InstagramTips #Tucuman",
-        },
-        {
-          day: 23,
-          week: 3,
-          title: "Sin Descargar Apps Pesadas",
-          prompt:
-            "Placa 3:4 con smartphone abriendo web instantánea en el navegador con ícono de rayo naranja sobre fondo verde esmeralda, sin texto.",
-          copy: "Tus clientes no tienen que bajar ninguna aplicación ni crear contraseñas: tocan el link y listo. #ExperienciaUsuario",
-        },
-        {
-          day: 24,
-          week: 4,
-          title: "Soporte Humano y Local en Tucumán",
-          prompt:
-            "Placa 3:4 cálida y profesional con apretón de manos moderno / ícono de soporte 3D naranja sobre fondo verde esmeralda, sin texto.",
-          copy: "Nada de robots que no entienden tu negocio: atención directa y personalizada en San Miguel de Tucumán. #SmartMenu",
-        },
-        {
-          day: 25,
-          week: 4,
-          title: "3 Dudas Resueltas Antes de Contratar",
-          prompt:
-            "Placa 3:4 limpia con 3 signos de pregunta 3D naranjas convertidos en tildes verdes sobre fondo oscuro elegante, sin texto.",
-          copy: "1) Pago único sin comisiones. 2) Entrega en 72 hs hábiles. 3) Código QR incluido. ¿Qué esperás para modernizar tu local? #Emprendedores",
-        },
-        {
-          day: 26,
-          week: 4,
-          title: "Calculador de Presupuesto Online",
-          prompt:
-            "Placa 3:4 de calculadora moderna 3D en verde esmeralda y naranja con smartphone mostrando cotización transparente, sin texto.",
-          copy: "Armá tu propio presupuesto al instante en smartmenu.com.ar/planes.html y sabé exactamente cuánto sale tu web. #Transparencia",
-        },
-        {
-          day: 27,
-          week: 4,
-          title: "Volante / QR en tu Mostrador",
-          prompt:
-            "Placa 3:4 de mostrador de comercio argentino con cartelito QR elegante en verde esmeralda y naranja, luz natural, sin texto.",
-          copy: "Te entregamos tu código QR listo para imprimir y pegar en tu vidriera, mesas o tarjetas personales. #CodigoQR",
-        },
-        {
-          day: 28,
-          week: 4,
-          title: "Reel: Recorrido por los 4 Rubros",
-          prompt:
-            "Video 9:16 dinámico navegando por smartmenu.com.ar mostrando Menús, Catálogos, Turnos y Stock en 20 segundos, sin texto.",
-          copy: "Un solo ecosistema web para gastronomía, comercios, gimnasios y profesionales. Conocelo en smartmenu.com.ar #SmartMenu",
-        },
-        {
-          day: 29,
-          week: 4,
-          title: "Mantenimiento Opcional (50% OFF Anual)",
-          prompt:
-            "Placa 3:4 con escudo de protección 3D naranja y verde esmeralda sobre fondo oscuro minimalista, sin texto.",
-          copy: "¿Preferís delegarnos los cambios de precios todo el año? Aprovechá el abono anual con 50% de descuento. #MantenimientoWeb",
-        },
-        {
-          day: 30,
-          week: 4,
-          title: "Cierre de Mes: Cupos de Entrega 72 hs",
-          prompt:
-            "Placa 3:4 de impacto visual en verde esmeralda profundo y naranja brillante con calendario 3D marcando 3 días, sin texto.",
-          copy: "Reservá tu lugar esta semana y estrená tu web comercial en 72 horas hábiles. Escribinos al 381 632-0130. #Tucuman #SmartMenu",
+            "Placa 3:4 de gimnasio moderno con smartphone mostrando calendario de clases y sistema de puntos en verde y naranja, iluminación energética, sin texto.",
+          copy: "¿Seguís manejando horarios y cuotas de tu gimnasio por mensajes sueltos? Pasate a SmartMenu Gym en pesos argentinos y con App instalable. #GimnasiosTucuman #Fitness",
         },
       ];
 
@@ -2448,19 +2428,19 @@
 
       const FLYERS_DATA = [
         {
-          title: "Volante 1: Gastronomía (Bares y Sangucherías)",
-          subtitle: "Ideal para dejar en locales de comida",
-          text: `¿SEGUÍS MANDANDO PRECIOS A MANO O PAGANDO COMISIONES?\n\nCon SmartMenu tenés tu Carta Digital propia:\n✅ Pedidos armados directo a tu WhatsApp\n✅ 0% comisiones por venta\n✅ Pago único desde $30.000 (sin abonos en dólares)\n✅ Entrega en 72 horas hábiles + Código QR incluido\n\n📲 Probá la demo en: smartmenu.com.ar\n💬 WhatsApp Tucumán: 381 632-0130`,
+          title: "Volante 1: Gimnasios y Centros Deportivos",
+          subtitle: "Ideal para dejar en recepción de gimnasios",
+          text: `TU GIMNASIO CON PROPIA WEB & APP INSTALABLE 🏋️\n\n✅ Calendario semanal de clases y reservas en vivo\n✅ Control de vencimiento de cuotas de socios\n✅ Sistema de Puntos, Ranking y Reseñas 5★ en Google\n✅ Pago único en pesos y listo en 72 horas hábiles\n\n📲 Probá la demo en: smartmenu.com.ar\n💬 WhatsApp Tucumán: 381 506-4274`,
         },
         {
-          title: "Volante 2: Gimnasios, Consultorios y Comercios",
-          subtitle: "Ideal para gimnasios, médicos, profes y tiendas",
-          text: `MODERNIZÁ TU NEGOCIO SIN ABONOS EN DÓLARES\n\n✅ Agenda de Turnos y Cupos por clase (desde $35.000)\n✅ Catálogo Comercial con buscador y WhatsApp ($50.000)\n✅ Sistema de Gestión y Stock ($120.000)\n✅ Pago único en pesos y listo en 72 hs hábiles\n\n📲 Mirá ejemplos reales en: smartmenu.com.ar\n💬 WhatsApp Tucumán: 381 632-0130`,
+          title: "Volante 2: Gastronomía y Comercios",
+          subtitle: "Ideal para bares, sangucherías y tiendas",
+          text: `MODERNIZÁ TU NEGOCIO SIN COMISIONES\n\n✅ Carta Digital o Catálogo con carrito a WhatsApp\n✅ 0% comisiones por venta\n✅ Pago único desde $30.000 (sin abonos en dólares)\n✅ Entrega en 72 hs hábiles + Código QR incluido\n\n📲 Mirá ejemplos reales en: smartmenu.com.ar\n💬 WhatsApp Tucumán: 381 506-4274`,
         },
         {
           title: "Volante 3: Para dejar en mostrador o bajo puerta",
           subtitle: "Cuando el dueño no está o está ocupado",
-          text: `¡HOLA! PASAMOS POR TU LOCAL 👋\n\nSomos SmartMenu Tucumán. Armamos páginas web de pedidos, catálogos y turnos para comercios de la zona (pago único desde $30.000, sin comisiones).\n\nComo estaban ocupados no quisimos interrumpir. Escaneá nuestro QR o entrá a smartmenu.com.ar para ver cómo quedaría tu negocio en el celular.\n\n💬 Escribinos cuando cierres: 381 632-0130 (Santiago)`,
+          text: `¡HOLA! PASAMOS POR TU LOCAL 👋\n\nSomos SmartMenu Tucumán. Armamos plataformas web, turnos y catálogos para comercios y gimnasios de la zona.\n\nComo estaban ocupados no quisimos interrumpir. Entrá a smartmenu.com.ar para ver cómo quedaría tu negocio en el celular.\n\n💬 Escribinos cuando cierres: 381 506-4274 (Santiago)`,
         },
       ];
 
@@ -2490,7 +2470,7 @@
       }
 
       // =========================================================
-      // 4. MIS INTERESADOS (ARRANCA EN CERO)
+      // 4. MIS INTERESADOS
       // =========================================================
       const LEAD_STAGES = [
         "1. Por visitar / escribir",
@@ -2511,7 +2491,7 @@
           zone: document.getElementById("ld-zone").value,
           rubro: document.getElementById("ld-rubro").value,
           stage: document.getElementById("ld-stage").value,
-          amount: Number(document.getElementById("ld-amount").value) || 50000,
+          amount: Number(document.getElementById("ld-amount").value) || 200000,
           lastDate: new Date().toISOString().split("T")[0],
         });
         document.getElementById("ld-business").value = "";
@@ -2567,7 +2547,7 @@
           container.innerHTML = `
             <div class="col-span-2 p-8 rounded-2xl border-2 border-dashed border-stone-300 dark:border-zinc-800 text-center space-y-2">
               <p class="font-black text-sm text-stone-700 dark:text-zinc-300">Todavía no anotaste ningún interesado</p>
-              <p class="text-xs text-stone-500 dark:text-zinc-400">Cuando hables con tu primer local o te escriban por Instagram, cargalo arriba para hacerle seguimiento.</p>
+              <p class="text-xs text-stone-500 dark:text-zinc-400">Cargalo arriba para hacerle seguimiento.</p>
             </div>
           `;
           return;
@@ -2578,7 +2558,7 @@
             const days = diffDays(l.lastDate);
             const needsFollowUp =
               days >= 2 && l.stage !== "5. ¡Me pagó la seña!";
-            const waMsg = `Hola ${l.contact}! Soy Santiago de SmartMenu Tucumán. Te escribo cortito por *${l.business}* para saber si pudiste ver la demo de ${l.rubro}. ¡Avisame cualquier duda!`;
+            const waMsg = `Hola ${l.contact}! Soy Santiago de SmartMenu Tucumán. Te escribo cortito por *${l.business}* para saber si pudiste ver la demo y el presupuesto. ¡Avisame cualquier duda!`;
 
             return `
               <div class="p-4 rounded-2xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 space-y-3">
@@ -2635,23 +2615,25 @@
       }
 
       // =========================================================
-      // 5. TRABAJOS EN CURSO (REQUISITOS Y 72 HS)
+      // 5. TRABAJOS EN CURSO
       // =========================================================
       const ORDER_REQS = {
-        sena: "1. Me pagó la seña (50%)",
-        logo: "2. Me mandó su logo o nombre",
-        lista: "3. Me mandó precios / horarios en pesos",
-        fotos: "4. Me mandó fotos (o elegimos sin fotos)",
-        whatsapp: "5. Confirmó su WhatsApp de pedidos",
+        sena: "1. Me pagó la seña",
+        logo: "2. Me mandó su logo y colores",
+        lista: "3. Me mandó horarios, clases y cuotas",
+        fotos: "4. Me mandó fotos (o elegimos ilustrativas)",
+        whatsapp: "5. Confirmó su WhatsApp y dirección",
       };
 
       function addOrderPrompt() {
-        const business = prompt("Nombre del comercio que contrataste:");
+        const business = prompt(
+          "Nombre del comercio/gimnasio que contrataste:",
+        );
         if (!business) return;
         const phone =
           prompt("WhatsApp del cliente (ej: 3815551234):", "") || "";
         const plan =
-          prompt("Servicio contratado:", "Menú Moderno ($50.000)") ||
+          prompt("Servicio contratado:", "Plataforma Gym ($200.000)") ||
           "Web SmartMenu";
         state.orders.unshift({
           id: "TR-" + Date.now().toString().slice(-4),
@@ -2696,7 +2678,7 @@
           container.innerHTML = `
             <div class="col-span-2 p-8 rounded-2xl border-2 border-dashed border-stone-300 dark:border-zinc-800 text-center space-y-2">
               <p class="font-black text-sm text-stone-700 dark:text-zinc-300">No tenés trabajos en producción todavía</p>
-              <p class="text-xs text-stone-500 dark:text-zinc-400">Cuando cierres tu primera venta, tocas "+ Nuevo Trabajo" y acá controlás los 5 datos antes de contar las 72 horas.</p>
+              <p class="text-xs text-stone-500 dark:text-zinc-400">Tocá "+ Nuevo Trabajo" cuando cierres la seña.</p>
             </div>
           `;
           return;
@@ -2785,10 +2767,14 @@
 
       function addMaintClientPrompt() {
         const business = prompt(
-          "Nombre del comercio que contrató abono mensual/anual:",
+          "Nombre del comercio/gimnasio que contrató abono:",
         );
         if (!business) return;
         const phone = prompt("WhatsApp del cliente:", "") || "";
+        const amount =
+          Number(
+            prompt("Valor del abono mensual (ej: 35000 o 20000):", "35000"),
+          ) || 35000;
         const due = new Date(Date.now() + 30 * 86400000)
           .toISOString()
           .split("T")[0];
@@ -2796,8 +2782,8 @@
           id: "AB-" + Date.now().toString().slice(-4),
           business: business.trim(),
           phone: phone.replace(/\D/g, ""),
-          planType: "Mensual ($20.000/mes)",
-          amount: 20000,
+          planType: `Mensual (${formatARS(amount)}/mes)`,
+          amount,
           dueDate: due,
           used: 0,
           limit: 4,
@@ -2839,7 +2825,7 @@
         if (state.maintClients.length === 0) {
           container.innerHTML = `
             <div class="col-span-3 p-6 rounded-2xl border-2 border-dashed border-stone-300 dark:border-zinc-800 text-center">
-              <p class="text-xs text-stone-500 dark:text-zinc-400">Todavía no tenés clientes con abono mensual. Acá se cargan solo quienes paguen mantenimiento de $20.000/mes.</p>
+              <p class="text-xs text-stone-500 dark:text-zinc-400">Todavía no tenés clientes con abono mensual activo.</p>
             </div>
           `;
           return;
@@ -2857,7 +2843,7 @@
                 <span class="text-xs font-black">Cambios del mes: ${c.used}/${c.limit}</span>
                 <div class="flex gap-1">
                   <button onclick="incMaintUsed('${c.id}')" class="px-2.5 py-1 rounded-lg bg-orange-500 text-white text-[11px] font-extrabold">+1</button>
-                  <button onclick="resetMaintUsed('${c.id}')" class="px-2 py-1 rounded-lg bg-stone-200 dark:bg-zinc-800 text-[11px] font-bold">0</button>
+                  <button onclick="resetMaintUsed('${c.id}')" class="px-2.5 py-1 rounded-lg bg-stone-200 dark:bg-zinc-800 text-[11px] font-bold">0</button>
                 </div>
               </div>
             </div>
@@ -2914,6 +2900,7 @@
 
       function renderAll() {
         updateTopBadges();
+        renderCustomModulesEditor();
         renderBudgetPreview();
         renderChatTemplates();
         renderObjections();
